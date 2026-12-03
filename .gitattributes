@@ -1,2 +1,7 @@
 # Preserve published download bytes on all hosts.
 /source/downloads/colab-vscode-drive/** -text
+
+# Preserve the Vite release bytes and keep bundled shader code out of text diffs.
+/source/labs/zero-port/** -text
+/source/labs/zero-port/index.html whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/source/labs/zero-port/assets/*.js -diff
