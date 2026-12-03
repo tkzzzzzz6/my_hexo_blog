@@ -59,10 +59,9 @@ social: # 社交链接
 background: 'https://api.paugram.com/wallpaper?source=gh' # 主题背景
 menu: # 页眉菜单项目
   '题解': /daily
-  '关于我': /about
+  '关于我': /about/
   '朋友们': /friends
   '工具推荐': /tools
-  '零号港 · 夜航': /labs/zero-port/
 config:
   copyright: true # 复制的时候弹出保留原站链接说明
   night: true # 自动切换夜间模式

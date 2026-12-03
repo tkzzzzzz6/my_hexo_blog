@@ -16,7 +16,7 @@
             config.giscus.enable) ? config.giscus : null); %>
             <% if (giscus && giscus.repoId && giscus.repoId !== "YOUR_REPO_ID") { %>
                 <section class="post-comments">
-                    <div id="giscus-container"></div>
+                    <div id="giscus-container"<% if (page.giscus_term) { %> data-discussion-term="<%= page.giscus_term %>"<% } %>></div>
                 </section>
                 <script>
                     (function() {
@@ -30,7 +30,10 @@
                         giscus.setAttribute('data-repo-id', '<%= giscus.repoId %>');
                         giscus.setAttribute('data-category', '<%= giscus.category || "Announcements" %>');
                         giscus.setAttribute('data-category-id', '<%= giscus.categoryId %>');
-                        giscus.setAttribute('data-mapping', '<%= giscus.mapping || "pathname" %>');
+                        const container = document.getElementById('giscus-container');
+                        const term = container.dataset.discussionTerm;
+                        giscus.setAttribute('data-mapping', term ? 'specific' : '<%= giscus.mapping || "pathname" %>');
+                        if (term) giscus.setAttribute('data-term', term);
                         giscus.setAttribute('data-reactions-enabled', '<%= giscus.reactionsEnabled !== false ? "1" : "0" %>');
                         giscus.setAttribute('data-emit-metadata', '<%= giscus.emitMetadata ? "1" : "0" %>');
                         giscus.setAttribute('data-input-position', '<%= giscus.inputPosition || "top" %>');
@@ -39,7 +42,7 @@
                         giscus.setAttribute('data-theme', getGiscusTheme());
                         giscus.setAttribute('crossorigin', 'anonymous');
                         giscus.async = true;
-                        document.getElementById('giscus-container').appendChild(giscus);
+                        container.appendChild(giscus);
 
                         new MutationObserver(function() {
                             var frame = document.querySelector('iframe.giscus-frame');

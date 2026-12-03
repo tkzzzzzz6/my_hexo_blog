@@ -2,6 +2,8 @@
 title: 关于我
 date: 2025-10-01
 layout: page
+permalink: about/profile/index.html
+giscus_term: about/
 ---
 # 关于我
 
@@ -9,7 +11,7 @@ layout: page
 
 ## 个人简介
 
-计算机大三学生，喜欢研究一些乱七八糟的东西，目前研究方向是深度学习。
+我是星河号的船长。我喜欢研究一些乱七八糟的东西，研究方向是深度学习。
 
 ## 技术栈
 
