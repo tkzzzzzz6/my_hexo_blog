@@ -29,6 +29,7 @@ category_dir: categories   # 分类目录
 code_dir: downloads/code   # 代码目录
 i18n_dir: :lang            # 多语言目录
 skip_render:               # 跳过渲染的文件
+  - 'labs/zero-port/**'
 
 # 写作相关
 new_post_name: :title.md   # 新文章的文件名格式
