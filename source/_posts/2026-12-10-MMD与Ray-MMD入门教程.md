@@ -17,6 +17,16 @@ description: 从 Windows 上的 MMD 和 MME 安装开始，整理贴图乱码、
 
 <!-- more -->
 
+## 跟做成片
+
+这是我跟着这期教程做的 16 秒 MMD。 [在 B 站观看《Claude结算视频》](https://www.bilibili.com/video/BV1NkCJztEqq/)
+
+<div class="post-video">
+
+{% video https://www.bilibili.com/video/BV1NkCJztEqq/ %}
+
+</div>
+
 ## 一、安装 MMD 和 MME，先确认程序能启动
 
 1. 在 VPVP 的 `1.4 MikuMikuDance (64bitOS Ver)` 下载 MMD x64，完整解压到固定目录，例如 `D:\MMD\app`。先只启动 `MikuMikuDance.exe`。打不开时，按 VPVP 对 x64 版的说明检查 Visual C++ 2008、2010 x64 和旧版 DirectX 运行库。 [基础软件下载 0:08](https://www.youtube.com/watch?v=0kYx-wQg1P4&t=8s) · [VPVP 下载与运行库说明](https://sites.google.com/view/vpvp/)
