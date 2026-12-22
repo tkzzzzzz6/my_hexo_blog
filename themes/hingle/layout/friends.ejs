@@ -7,30 +7,113 @@
                 </h2>
             </section>
 
-            <!-- 友链展示区 -->
-            <section class="friends-list">
+            <section class="friends-list" aria-label="朋友名片">
                 <% if (friends.length) { %>
                     <div class="friends-grid">
-                        <% friends.forEach(function(friend) { %>
-                            <% const avatar=friend.avatar || url_for("/static/img/icon.png"); %>
-                                <article class="friend-card">
-                                    <a class="friend-card-avatar" href="<%= friend.link %>" target="_blank"
-                                        rel="noopener noreferrer">
-                                        <img src="<%= avatar %>" alt="<%= friend.name %>">
-                                    </a>
-                                    <h3 class="friend-card-name"><a href="<%= friend.link %>" target="_blank"
-                                            rel="noopener noreferrer">
-                                            <%= friend.name %>
-                                        </a></h3>
-                                    <% if (friend.desc) { %>
-                                        <p class="friend-card-desc"><%- friend.desc %></p>
-                                        <% } %>
-                                </article>
-                                <% }) %>
+                        <% const total = String(friends.length).padStart(3, "0");
+                        const artwork = {
+                            pixel: { title: '像素之城', rarity: 'rare rainbow' },
+                            orbit: { title: '月下群山', rarity: 'rare ultra' },
+                            tide: { title: '浪尖落日', rarity: 'rare holo vmax' }
+                        };
+                        friends.forEach(function(friend, index) {
+                            const avatar = friend.avatar || url_for("/static/img/icon.png");
+                            const serial = String(index + 1).padStart(3, "0");
+                            const initial = Array.from(friend.name || "?")[0];
+                            const host = /^https?:\/\/([^/?#]+)/i.exec(friend.link || '')?.[1].replace(/^www\./i, '');
+                            const art = artwork[friend.art] || { title: '星光', rarity: 'rare ultra' };
+                        %>
+                            <article class="friend-card" data-art="<%= friend.art || 'portrait' %>" aria-label="<%= friend.name %>">
+                                <div class="friend-tilt">
+                                    <div class="friend-turn">
+                                        <div class="friend-face friend-front">
+                                            <div class="friend-print card masked" aria-hidden="true"
+                                                 data-rarity="<%= art.rarity %>" data-subtypes="supporter">
+                                                <div class="friend-landscape"></div>
+                                                <div class="friend-scene"></div>
+                                                <div class="friend-portrait" data-initial="<%= initial %>">
+                                                    <img src="<%= avatar %>" alt="" draggable="false">
+                                                </div>
+                                                <div class="card__shine"></div>
+                                                <div class="friend-varnish"></div>
+                                                <div class="card__glare"></div>
+                                                <div class="friend-stars"></div>
+                                            </div>
+                                            <div class="friend-title">
+                                                <span class="friend-ribbon" aria-hidden="true">FRIEND</span>
+                                                <h3 class="friend-name"><%= friend.name %></h3>
+                                                <span class="friend-emblem" aria-hidden="true">
+                                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                                        <% if (friend.art === 'pixel') { %>
+                                                            <path d="M12 1h8l-6 8h6L6 23l4-10H4z"/>
+                                                        <% } else if (friend.art === 'orbit') { %>
+                                                            <path d="M11 2a10 10 0 1 0 11 12A9 9 0 0 1 11 2M17 1q.6 5 5 6-4.4 1-5 6-.6-5-5-6 4.4-1 5-6"/>
+                                                        <% } else if (friend.art === 'tide') { %>
+                                                            <path fill-rule="evenodd" d="M12 1C10 5 4 10 4 15a8 8 0 0 0 16 0c0-5-6-10-8-14M7 14q1 4 6 5c-4 2-8-2-6-5"/>
+                                                        <% } else { %>
+                                                            <path d="m12 1 3.2 7 7.8 1-5.8 5.3L19 22l-7-4-7 4 1.8-7.7L1 9l7.8-1z"/>
+                                                        <% } %>
+                                                    </svg>
+                                                </span>
+                                            </div>
+                                            <div class="friend-details">
+                                                <div class="friend-artwork">
+                                                    <span class="friend-ribbon">卡面</span>
+                                                    <strong><%= art.title %></strong>
+                                                    <svg aria-hidden="true" viewBox="0 0 48 20" fill="currentColor">
+                                                        <path d="M24 0Q25 9 33 10Q25 11 24 20Q23 11 15 10Q23 9 24 0M6 4Q7 9 12 10Q7 11 6 16Q5 11 0 10Q5 9 6 4M42 4Q43 9 48 10Q43 11 42 16Q41 11 36 10Q41 9 42 4"/>
+                                                    </svg>
+                                                </div>
+                                                <% if (friend.link) { %>
+                                                    <a class="friend-host" href="<%= friend.link %>" target="_blank"
+                                                       rel="noopener noreferrer" draggable="false"
+                                                       aria-label="<%= host || '访问博客' %>，打开<%= friend.name %>的博客（新窗口）">
+                                                        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <circle cx="10" cy="10" r="8"/>
+                                                            <ellipse cx="10" cy="10" rx="3.5" ry="8"/>
+                                                            <path d="M2 10h16"/>
+                                                        </svg>
+                                                        <span><%= host || '访问博客' %></span>
+                                                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M3 13 13 3M4 3h9v9"/>
+                                                        </svg>
+                                                    </a>
+                                                <% } %>
+                                            </div>
+                                            <div class="friend-edition">
+                                                <b>TK</b>
+                                                <span><%= serial %>/<%= total %></span>
+                                            </div>
+                                            <button type="button" class="friend-flip" aria-label="翻到背面，了解<%= friend.name %>">
+                                                <span>翻面</span>
+                                            </button>
+                                        </div>
+                                        <div class="friend-face friend-back">
+                                            <div class="friend-meta">
+                                                <span class="friend-avatar" data-initial="<%= initial %>" aria-hidden="true">
+                                                    <img src="<%= avatar %>" alt="" draggable="false">
+                                                </span>
+                                                <strong><%= friend.nickname || friend.name %></strong>
+                                                <% if (friend.desc) { %>
+                                                    <% if (friend.nickname) { %>
+                                                        <span class="friend-bond">羁绊</span>
+                                                    <% } %>
+                                                    <p><%- friend.desc %></p>
+                                                <% } %>
+                                            </div>
+                                            <button type="button" class="friend-flip" aria-label="翻回<%= friend.name %>的正面">
+                                                <span>翻回正面</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        <% }) %>
                     </div>
-                    <% } else { %>
-                        <blockquote>还没有添加友链，欢迎来交换链接。</blockquote>
-                        <% } %>
+                    <script defer src="<%= url_for('static/friends.js') %>"></script>
+                <% } else { %>
+                    <blockquote>还没有添加友链，欢迎来交换链接。</blockquote>
+                <% } %>
             </section>
 
             <!-- 页面内容 -->
